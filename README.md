@@ -4,11 +4,9 @@
 To design and implement a LangChain Expression Language (LCEL) expression that utilizes at least two prompt parameters and three key components (prompt, model, and output parser), and to evaluate its functionality by analyzing relevant examples of its application in real-world scenarios.
 
 ### PROBLEM STATEMENT:
-
 Writing a separate prompt and a separate function call for every request is repetitive and hard to scale. Build a LangChain pipeline that takes a reusable prompt template with variables (a subject and a duration), sends it to an LLM, and returns clean text output. The pipeline should handle both a single request and several requests at once, so a beginner-friendly study plan can be generated for any topic without rewriting the code.
 
 ### Steps
-
 Step 1: Set up the environment and API key
 Load the OpenAI API key from the .env file using load_dotenv(). If it isn't found, getpass asks for it at runtime so the key never has to be hardcoded in the script.
 
@@ -42,9 +40,7 @@ prompt = ChatPromptTemplate.from_template(
 )
 model = ChatOpenAI(model="gpt-4o-mini", temperature=0.7, api_key=openai_api_key)
 output_parser = StrOutputParser()
-
 lcel_chain = prompt | model | output_parser
-
 print("--- Single Invocation Execution ---")
 print(lcel_chain.invoke({"subject": "Python programming", "duration": "4 weeks"}))
 
@@ -59,7 +55,6 @@ for index, response in enumerate(batch_outputs, 1):
 ```
 
 ### OUTPUT:
-
 <img width="1902" height="918" alt="Screenshot 2026-12-07 115419" src="https://github.com/user-attachments/assets/7424c66e-900b-4d01-b471-ea76763ea468" />
 
 
